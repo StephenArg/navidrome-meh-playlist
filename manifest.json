@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/navidrome/navidrome/refs/heads/master/plugins/manifest-schema.json",
+  "name": "Meh Playlist",
+  "author": "Custom",
+  "version": "0.1.2",
+  "description": "Treats a Navidrome playlist as a queue of songs to hide by renaming their files with a .meh suffix.",
+  "config": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "subsonic_user": {
+          "type": "string",
+          "title": "Subsonic Username",
+          "description": "Navidrome username whose playlists the plugin reads and edits. Grant this same user access to the plugin."
+        },
+        "playlist_name": {
+            "type": "string",
+            "title": "Playlist Name to Check",
+            "description": "Every 10 minutes, songs in this playlist are converted to .meh and removed from the playlist.",
+            "default": "Meh",
+            "minLength": 1
+        }
+      },
+      "required": ["subsonic_user"]
+    },
+    "uiSchema": {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/subsonic_user"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/playlist_name"
+        }
+      ]
+    }
+  },
+  "permissions": {
+    "scheduler": {
+      "reason": "Check the Meh playlist every 10 minutes"
+    },
+    "subsonicapi": {
+      "reason": "Read the Meh playlist, list accessible libraries, and remove successfully processed playlist entries"
+    },
+    "users": {
+      "reason": "Authorize internal Subsonic API calls for the configured Navidrome user"
+    },
+    "library": {
+      "reason": "Locate queued songs in assigned library mounts and rename their files with a .meh suffix",
+      "filesystem": true
+    }
+  }
+}
